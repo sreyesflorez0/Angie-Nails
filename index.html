@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ANGIE NAILS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- fuente -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /*estilos de todo*/
+        * {
+            box-sizing: border-box; /*hace que el ancho y alto tengan un margen interno (padding)*/
+            margin: 0; 
+            padding: 0; /*quita los espacios y margenes por defecto del navegador*/
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif; /*usa la fuente nunito*/
+            background-color: #f9f5f2; /*color de fondo*/
+            color: #3e392f; /*color del texto principal*/
+            line-height: 1.5; /*espacio entre lineas*/
+        }
+
+        a {
+            text-decoration: none; /*quita el subrayado de enlaces*/
+            color: inherit; /*hace que el enlace use el mismo color que el texto alrededor*/
+        }
+
+        img {
+            max-width: 100%; /*evita que la imagen se salga del contenedor*/
+            display: block; /*elimina un pequeño espacio que tienen las imágenes por defecto*/
+        }
+
+        .contenedor {
+            width: 90%; /*ocupa el 90% de la pantalla en moviles*/
+            max-width: 1200px; /*limita el ancho a 1200px*/
+            margin: 0 auto; /*centra el contenido*/
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif; /*define que los titulos tengan ese tipo de letra*/
+        }
+
+        /* banner y header */
+        .banner {
+            background: linear-gradient(135deg, #3e392f, #7a6450); /*fondo degradado*/
+            display: flex; /*coloca texto e imagen uno al lado del otro*/
+            align-items: center; /*centra verticalmente*/
+            justify-content: space-between; /*deja espacio entre ellos*/
+            padding: 20px 40px; /*espacio interno*/
+            color: white; /*textos blancos*/
+        }
+
+        .banner-texto h1 {
+            margin: 0; /*sin margen*/
+            font-size: 48px; /*titulo grande*/
+            letter-spacing: 2px; /*letras un poco separadas*/
+        }
+
+        .banner-texto h2 {
+            margin: 5px 0 0; /*deja espacio arriba*/
+            font-size: 24px; /*subtitulo*/
+            font-weight: 300; /*texto delgadito*/
+        }
+
+        .banner-img img {
+            height: 200px; /*altura fija*/
+            border-radius: 16px; /*esquinas redondeadas*/
+            object-fit: cover; /*recorta la imagen para que llene el espacio sin deformarse*/
+        }
+
+        /* banner responsivo */
+        @media (max-width: 768px) {
+            .banner {
+                flex-direction: column; /*texto arriba y foto abajo*/
+                text-align: center; /*se centra el texto*/ 
+                gap: 15px; /*espacio entre elementos*/
+            }
+
+            .banner-img img {
+                height: 160px; /*la imagen se hace mas baja*/
+                width: 100%; /*ocupa el ancho del movil*/
+            }
+        }
+
+        /* nav y menu */
+        .nav {
+            background-color: #fff; /*fondo blanco*/
+            border-bottom: 1px solid #e0d5cc; /*linea debajo*/
+        }
+
+        .nav .contenedor {
+            display: flex; /*los enlaces se alinean horizontalmente*/
+            justify-content: center; /*centrados*/
+            gap: 30px; /*espacio entre ellos*/
+            padding: 10px 0; 
+            font-size: 14px; 
+            text-transform: uppercase; /*pone el texto en mayusculas*/
+            letter-spacing: 1px; /*separa letras*/
+        }
+
+        .nav a {
+            padding-bottom: 4px; /**/
+            border-bottom: 2px solid transparent; /**/
+        }
+
+        .nav a:hover {
+            border-color: #c0927a; /**/
+        }
+
+        /* seccion */
+        section {
+            padding: 50px 0; /*espacio arriba y abajo de cada seccion*/
+        }
+
+        .titulo-seccion {
+            text-align: center; /*titulos centrados*/
+            margin-bottom: 35px; /*espacio debajo*/
+        }
+
+        .titulo-seccion h2 {
+            font-size: 32px; 
+            margin-bottom: 8px; 
+        }
+
+        .titulo-seccion p {
+            font-size: 14px; 
+            color: #7b6a5a; 
+        }
+
+        /* servicios */
+        .grid-servicios {
+            display: grid; /*organiza los servicios en columnas*/
+            grid-template-columns: repeat(3, 1fr); /*3 columnas iguales*/
+            gap: 25px; /*espacio entre tarjetas*/
+        }
+
+        @media (max-width: 900px) {
+            .grid-servicios {
+                grid-template-columns: repeat(2, 1fr); /*en tabletas 2 columnas*/
+            }
+        }
+
+        @media (max-width: 600px) {
+            .grid-servicios {
+                grid-template-columns: 1fr; /*en moviles 1 columna*/
+            }
+        }
+
+        .tarjeta-servicio {
+            background-color: #fff; /*fondo blanco*/
+            border-radius: 16px; /*bordes redondos*/
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05); /*sombra suave*/
+            padding: 18px;
+            display: flex;
+            flex-direction: column; /*elementos apilados*/
+            gap: 10px; /*espacio entre elementos*/
+        }
+
+        .tarjeta-servicio h3 {
+            font-size: 20px;
+        }
+
+        .tarjeta-servicio p {
+            font-size: 14px;
+            color: #6b5b4c;
+        }
+
+        .placeholder-imagen {
+            border: 2px dashed #e0d5cc;
+            border-radius: 12px;
+            padding: 25px 10px;
+            text-align: center;
+            font-size: 13px;
+            color: #b19a8a;
+        }
+
+        .precio {
+            margin-top: 6px;
+            font-weight: 600;
+            color: #c06f5c;
+        }
+
+        /* galeria */
+        .grid-galeria {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        @media (max-width: 900px) {
+            .grid-galeria {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .grid-galeria {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .galeria-img {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* contacto */
+        .contacto {
+            background-color: #fff;
+            border-radius: 18px;
+            padding: 25px 20px;
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .contacto p {
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #6b5b4c;
+        }
+
+        .btn-whatsapp {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 22px;
+            border-radius: 999px;
+            background-color: #25d366;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn-whatsapp:hover {
+            opacity: 0.9;
+        }
+
+        /* footer */
+        footer {
+            text-align: center;
+            padding: 20px 10px 30px;
+            font-size: 12px;
+            color: #9a8777;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- banner -->
+    <header class="banner">
+        <div class="banner-texto">
+            <h1>ANGIE NAILS</h1>
+            <h2>Uñas que cuentan historias ✨</h2>
+        </div>
+
+        <div class="banner-img">
+            <img src="img/unas1.jpg" alt="Uñas decoradas">
+        </div>
+    </header>
+
+    <!-- menu -->
+    <nav class="nav">
+        <div class="contenedor">
+            <a href="#servicios">Servicios</a>
+            <a href="#galeria">Galería</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+    </nav>
+
+    <!-- servicios -->
+    <section id="servicios">
+        <div class="contenedor">
+            <div class="titulo-seccion">
+                <h2>Servicios</h2>
+                <p>Elige el estilo perfecto para tus manos y pies</p>
+            </div>
+
+            <div class="grid-servicios">
+
+                <!-- semipermanente -->
+                <div class="tarjeta-servicio">
+                    <h3>Uñas en Semipermanente</h3>
+                    <p>Acabado brillante y natural, ideal para el día a día con mayor duración que el esmalte tradicional.</p>
+
+                    <div class="placeholder-imagen">
+                        <img src="img/semi1.jpg" alt="Uñas semipermanentes" loading="lazy">
+                    </div>
+
+                    <p class="precio">
+                        Precio desde: $50.000
+                    </p>
+                </div>
+
+                <!-- acrilico -->
+                <div class="tarjeta-servicio">
+                    <h3>Uñas Acrílicas</h3>
+                    <p>Extensiones resistentes para diseños más largos, estructurados y muy glamorosos.</p>
+
+                    <div class="placeholder-imagen">
+                        <img src="img/acrilico1.jpg" alt="Uñas acrilico" loading="lazy">
+                    </div>
+
+                    <p class="precio">
+                        Precio desde: $120.000
+                        <br>
+                        Retoque: $70.000
+                    </p>
+                </div>
+
+                <!-- poligel -->
+                <div class="tarjeta-servicio">
+                    <h3>Uñas en Poligel</h3>
+                    <p>Ligero, cómodo y flexible. Perfecto si buscas alargar tus uñas sin tanta sensación de peso.</p>
+
+                    <div class="placeholder-imagen">
+                        <img src="img/poligel1.jpg" alt="Uñas poligel" loading="lazy">
+                    </div>
+
+                    <p class="precio">
+                        Precio desde: $120.000
+                        <br>
+                        Retoque: $70.000
+                    </p>
+                </div>
+
+                <!-- press on -->
+                <div class="tarjeta-servicio">
+                    <h3>Press On</h3>
+                    <p>Uñas removibles, personalizadas a tu medida, ideales para ocasiones especiales.</p>
+
+                    <div class="placeholder-imagen">
+                        <img src="img/presson2.jpg" alt="Uñas press on" loading="lazy">
+                    </div>
+
+                    <p class="precio">
+                        Precio desde: $120.000
+                        <br>
+                        Retoque: $70.000
+                    </p>
+                </div>
+
+                <!-- pies en semipermanente -->
+                <div class="tarjeta-servicio">
+                    <h3>Pies en Semipermanente</h3>
+                    <p>Acabado prolijo y duradero para lucir pies perfectos por más tiempo.</p>
+
+                    <div class="placeholder-imagen">
+                        <img src="img/piessemi.jpg" alt="Uñas semi pies" loading="lazy">
+                    </div>
+
+                    <p class="precio">
+                        Precio desde: $40.000
+                    </p>
+                </div>
+
+                <!-- pies en tradicional -->
+                <div class="tarjeta-servicio">
+                    <h3>Pies en Tradicional</h3>
+                    <p>Pedicure clásico con esmaltado tradicional, ideal para quienes cambian de color con frecuencia.</p>
+
+                    <div class="placeholder-imagen">
+                        Imagen de pies tradicional<br>
+                        &lt;img src="img/pies-tradicional.jpg" alt="Pies tradicional"&gt;
+                    </div>
+
+                    <p class="precio">
+                        Precio desde: $20.000
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- galeria -->
+    <section id="galeria">
+        <div class="contenedor">
+            <div class="titulo-seccion">
+                <h2>Galería</h2>
+                <p>Más de mis trabajos</p>
+            </div>
+
+            <div class="grid-galeria">
+                <div class="galeria-img">
+                    <img src="img/semi2.jpg" loading="lazy">
+                </div>
+                <div class="galeria-img">
+                    <img src="img/presson1.jpg" loading="lazy">
+                </div>
+                <div class="galeria-img">
+                    <img src="img/press3.jpg" loading="lazy">
+                </div>
+                <div class="galeria-img">
+                    <img src="img/acrilico2.jpg" alt="Uñas semipermanentes" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- contacto -->
+    <section id="contacto">
+        <div class="contenedor">
+            <div class="titulo-seccion">
+                <h2>Contacto & Reservas</h2>
+                <p>Agenda tu cita y luce unas uñas espectaculares</p>
+            </div>
+
+            <div class="contacto">
+                <p><strong>Atiendo en:</strong> Armenia - Quíndio.</p>
+                <p><strong>Horarios:</strong> Lunes a Viernes de 8:00 am a 12:00 pm y de 2:00 pm a 7:00 pm. <br> Sábado de 8:00 am a 12:00 pm</p>
+                <p><strong>WhatsApp:</strong> +57 300 456 3779</p>
+
+                <a class="btn-whatsapp" href="https://wa.me/573004563779" target="_blank">
+                    Reservar por WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- footer -->
+    <footer>
+        © <span id="year"></span> Angie Nails · Todos los derechos reservados
+    </footer>
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+</body>
+
+</html>
